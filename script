@@ -1,0 +1,15 @@
+<script>
+  // Gujarati Language Translation
+  document.querySelectorAll('[data-ta]').forEach(element => {
+    element.setAttribute('data-gu', element.getAttribute('data-ta'));
+    element.removeAttribute('data-ta');
+  });
+
+  // Change Tamil button text to Gujarati
+  const languageButton = document.getElementById('languageToggle');
+
+  if (languageButton) {
+    languageButton.textContent = 'ગુજરાતી';
+    languageButton.setAttribute('aria-label', 'Switch to Gujarati');
+  }
+</script>
