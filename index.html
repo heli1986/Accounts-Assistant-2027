@@ -1,456 +1,91 @@
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="B.Voc Semester VI — Accounts Assistant course homepage, Shah N H Commerce College, Valsad.">
-  <meta name="theme-color" content="#17324d">
-  <title>Accounts Assistant | B.Voc Semester VI | Shah N H Commerce College</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      /* Replace these with the college's official brand colours if required. */
-      --navy: #17324d;
-      --navy-2: #244b6a;
-      --gold: #d5a642;
-      --gold-soft: #fff5dc;
-      --ink: #18232e;
-      --muted: #526273;
-      --paper: #f5f7fa;
-      --white: #ffffff;
-      --line: #d8e0e8;
-      --teal: #176b67;
-      --focus: #ffbf47;
-      --radius: 16px;
-      --shadow: 0 8px 24px rgba(23, 50, 77, .08);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      margin: 0; color: var(--ink); background: var(--paper);
-      font-family: "Noto Sans", "Noto Sans Gujarati", system-ui, sans-serif;
-      line-height: 1.6;
-    }
-    a { color: #145b83; text-underline-offset: 3px; }
-    a:hover { color: #0b3b59; }
-    a:focus-visible, button:focus-visible {
-      outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 5px;
-    }
-    .skip-link {
-      position: absolute; left: -999px; top: 8px; z-index: 2000;
-      background: white; color: var(--navy); padding: .7rem 1rem;
-    }
-    .skip-link:focus { left: 8px; }
-    .topbar {
-      position: sticky; top: 0; z-index: 1000; color: white;
-      background: var(--navy); box-shadow: 0 3px 14px rgba(0,0,0,.16);
-    }
-    .nav-wrap {
-      max-width: 1180px; margin: auto; padding: .55rem 1rem;
-      display: flex; align-items: center; gap: 1rem; justify-content: space-between;
-    }
-    .brand { font-weight: 800; font-size: .92rem; line-height: 1.25; min-width: 150px; }
-    .brand small { display: block; color: #d9e4ed; font-size: .72rem; font-weight: 500; }
-    nav { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: thin; }
-    nav a {
-      color: white; text-decoration: none; white-space: nowrap; font-size: .82rem;
-      padding: .55rem .65rem; border-radius: 8px;
-    }
-    nav a:hover, nav a:focus-visible { background: var(--navy-2); color: white; }
-    .lang-btn {
-      flex: 0 0 auto; border: 1px solid #d5e0e9; border-radius: 999px;
-      color: white; background: transparent; padding: .45rem .75rem;
-      font: inherit; font-size: .8rem; cursor: pointer;
-    }
-    main { max-width: 1180px; margin: auto; padding: 1.1rem; }
-    section { margin: 2rem 0; scroll-margin-top: 90px; }
-    .hero {
-      color: white; border-radius: 22px; padding: clamp(1.4rem, 4vw, 3.2rem);
-      background: linear-gradient(125deg, var(--navy), #285777 70%, #347a7a);
-      box-shadow: var(--shadow); position: relative; overflow: hidden;
-    }
-    .hero:after {
-      content: ""; position: absolute; width: 230px; height: 230px; border-radius: 50%;
-      right: -75px; top: -85px; border: 30px solid rgba(255,255,255,.08);
-    }
-    .eyebrow { color: #ffe3a1; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; }
-    h1 { font-size: clamp(2rem, 5vw, 3.35rem); line-height: 1.12; margin: .5rem 0; max-width: 760px; }
-    .tagline { font-size: 1.08rem; max-width: 720px; color: #edf5fb; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.2rem; }
-    .pill { border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: .35rem .7rem; font-size: .82rem; }
-    .section-head { margin-bottom: 1rem; }
-    h2 { color: var(--navy); font-size: clamp(1.45rem, 3vw, 2rem); margin: 0 0 .25rem; }
-    .section-head p { margin: 0; color: var(--muted); }
-    h3 { color: var(--navy); margin: 0 0 .45rem; font-size: 1.1rem; }
-    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
-    .card {
-      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 1.1rem; box-shadow: var(--shadow);
-    }
-    .faculty { grid-column: span 5; display: flex; gap: 1rem; align-items: center; }
-    .avatar {
-      width: 62px; height: 62px; border-radius: 50%; flex: 0 0 62px;
-      display: grid; place-items: center; background: var(--gold-soft); color: var(--navy);
-      font-weight: 800; font-size: 1.2rem; border: 2px solid var(--gold);
-    }
-    .announcement { grid-column: span 7; border-left: 5px solid var(--gold); }
-    .announcement strong { color: var(--navy); }
-    .muted { color: var(--muted); }
-    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1rem; }
-    .stat { background: rgba(255,255,255,.1); padding: .75rem; border-radius: 12px; }
-    .stat b { display: block; font-size: 1.25rem; }
-    .table-wrap { overflow-x: auto; background: white; border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow); }
-    table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: .9rem; }
-    th, td { padding: .75rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-    th { background: #eaf0f5; color: #17324d; font-weight: 700; }
-    tr:last-child td { border-bottom: 0; }
-    .mapping { text-align: center; font-weight: 700; }
-    .mapping .dash { color: #8492a0; font-weight: 400; }
-    .legend { color: var(--muted); font-size: .82rem; margin: .65rem 0 0; }
-    .plan-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; }
-    .plan-item { border: 1px solid var(--line); background: white; border-radius: 12px; padding: .9rem; }
-    .plan-item b { color: var(--navy); }
-    .date-banner {
-      background: var(--gold-soft); border: 1px solid #e6c777; border-radius: 14px;
-      padding: 1rem 1.1rem; margin-bottom: 1rem; display: flex; gap: .8rem; align-items: center;
-    }
-    .date-banner .date-icon { font-size: 1.5rem; }
-    .materials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    .material-card { display: flex; flex-direction: column; min-height: 205px; }
-    .material-card p { color: var(--muted); margin: .25rem 0 .8rem; }
-    .resource-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }
-    .resource-links a {
-      display: inline-block; border: 1px solid #a9bac8; border-radius: 8px;
-      padding: .35rem .55rem; font-size: .82rem; font-weight: 600; text-decoration: none;
-    }
-    .gujarati { font-family: "Noto Sans", "Noto Sans Gujarati", sans-serif; }
-    .guj-card { border-left: 4px solid var(--teal); }
-    .guj-card p { margin: .35rem 0; }
-    .weight-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .7rem; }
-    .weight { text-align: center; }
-    .weight b { display: block; color: var(--navy); font-size: 1.5rem; }
-    .bar { height: 8px; background: #e5ebf0; border-radius: 10px; overflow: hidden; margin-top: .6rem; }
-    .bar span { display: block; height: 100%; background: var(--teal); }
-    .rubric { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
-    .rubric .card { box-shadow: none; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .contact-line { margin: .4rem 0; }
-    .contact-line strong { color: var(--navy); }
-    .btn {
-      display: inline-block; background: var(--navy); color: white; text-decoration: none;
-      padding: .65rem .9rem; border-radius: 9px; font-weight: 700; margin-top: .5rem;
-    }
-    .btn:hover { background: var(--navy-2); color: white; }
-    footer { margin-top: 2.5rem; background: var(--navy); color: #e7eef4; text-align: center; padding: 1.2rem; font-size: .82rem; }
-    .small-note { font-size: .8rem; color: var(--muted); }
-    @media (max-width: 800px) {
-      .nav-wrap { flex-wrap: wrap; gap: .45rem; }
-      .brand { flex: 1; }
-      nav { order: 3; width: 100%; }
-      .faculty, .announcement { grid-column: span 12; }
-      .materials { grid-template-columns: repeat(2, 1fr); }
-      .weight-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 560px) {
-      main { padding: .75rem; }
-      .plan-grid, .materials, .rubric, .contact-grid { grid-template-columns: 1fr; }
-      .stat-row { grid-template-columns: 1fr; }
-      .weight-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero { border-radius: 15px; }
-      nav a { padding: .5rem; font-size: .78rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-  </style>
-</head>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en="Shah N H Commerce College, Valsad | B.Voc" data-gu="શાહ એન. એચ. કોમર્સ કૉલેજ, વલસાડ | બી.વોક">Shah N H Commerce College, Valsad | B.Voc</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Accounts Assistant | B.Voc Semester VI</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#14325c; --gold:#f0b429; --paper:#ffffff; --ink:#1d2430; }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--paper); color:var(--ink);
-    font-family:"Noto Sans","Noto Sans Gujarati","Shruti",sans-serif; line-height:1.6; }
-  /* Gujarati matras need more line height and no letter spacing */
-  :lang(gu) { font-family:"Noto Sans Gujarati","Shruti","Noto Sans",sans-serif;
-    line-height:1.8; letter-spacing:normal; text-transform:none; }
-  .skip-link { position:absolute; left:-9999px; }
-  .skip-link:focus { left:8px; top:8px; z-index:20; background:var(--gold); color:#000; padding:8px 12px; }
-  .topbar { position:sticky; top:0; z-index:10; background:var(--navy); color:#fff; }
-  .nav-wrap { max-width:1200px; margin:auto; padding:10px 16px; display:flex; flex-wrap:wrap;
-    align-items:center; justify-content:space-between; gap:8px 20px; }
-  .brand { font-weight:700; }
-  .brand small { display:block; font-weight:400; opacity:.85; }
-  nav { display:flex; flex-wrap:wrap; gap:4px 16px; order:3; width:100%; }
-  nav a { color:#fff; text-decoration:none; padding:4px 0; border-bottom:2px solid transparent; }
-  nav a:hover, nav a:focus-visible { border-bottom-color:var(--gold); }
-  .lang-btn { font:600 1rem "Noto Sans","Noto Sans Gujarati","Shruti",sans-serif; cursor:pointer;
-    background:var(--gold); color:#14210f; border:0; border-radius:6px; padding:8px 16px; min-width:110px; }
-  main { max-width:900px; margin:auto; padding:0 16px; }
-  section { padding:40px 0; border-bottom:1px solid #dde2ea; scroll-margin-top:170px; }
+:root{--navy:#17324d;--gold:#d5a642;--line:#d8e0e8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:#f5f7fa;color:#18232e;font:16px/1.6 "Noto Sans","Noto Sans Gujarati",Shruti,sans-serif}
+:lang(gu){line-height:1.8}
+header{position:sticky;top:0;background:var(--navy);color:#fff;padding:.6rem 1rem;z-index:2}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+nav{display:flex;gap:1rem;overflow-x:auto;white-space:nowrap}
+nav a{color:#fff;text-decoration:none}
+button{font:inherit;font-weight:700;background:var(--gold);border:0;border-radius:99px;padding:.3rem 1rem;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:1rem}
+h1,h2,h3{line-height:1.4;color:var(--navy);margin:.3rem 0}
+section{margin:2rem 0}
+.hero{background:var(--navy);border-radius:16px;padding:2rem;color:#fff}
+.hero h1{color:#fff;font-size:2.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.wrap{overflow-x:auto;margin-bottom:1rem}
+table{width:100%;min-width:620px;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:.6rem;text-align:left;vertical-align:top}
+th{background:#eaf0f5}
+footer{background:var(--navy);color:#fff;text-align:center;padding:1rem}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main" data-en="Skip to content" data-gu="મુખ્ય સામગ્રી પર જાઓ">Skip to content</a>
-
-<header class="topbar">
-  <div class="nav-wrap">
-    <div class="brand">
-      <span data-en="SHAH N H COMMERCE COLLEGE" data-gu="શાહ એન. એચ. કોમર્સ કૉલેજ">SHAH N H COMMERCE COLLEGE</span>
-      <small data-en="VALSAD · B.VOC" data-gu="વલસાડ · બી.વોક">VALSAD · B.VOC</small>
-    </div>
-    <button class="lang-btn" id="languageToggle" type="button" lang="gu" aria-label="ગુજરાતીમાં જુઓ">ગુજરાતી</button>
-    <nav id="mainNav" aria-label="Main navigation">
-      <a href="#home" data-en="Home" data-gu="મુખપૃષ્ઠ">Home</a>
-      <a href="#outcomes" data-en="Outcomes" data-gu="અધ્યયન નિષ્પત્તિ">Outcomes</a>
-      <a href="#workplan" data-en="Work Plan" data-gu="કાર્ય યોજના">Work Plan</a>
-      <a href="#calendar" data-en="Calendar" data-gu="સમયપત્રક">Calendar</a>
-      <a href="#materials" data-en="Materials" data-gu="અભ્યાસ સામગ્રી">Materials</a>
-      <a href="#gujarati" data-en="Gujarati Corner" data-gu="ગુજરાતી વિભાગ">Gujarati Corner</a>
-      <a href="#assessment" data-en="Assessment" data-gu="મૂલ્યાંકન">Assessment</a>
-      <a href="#contact" data-en="Contact" data-gu="સંપર્ક">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-  <section id="home"><h1 data-en="Welcome" data-gu="સ્વાગત છે">Welcome</h1></section>
-  <section id="outcomes"><h2 data-en="Learning Outcomes" data-gu="અધ્યયન નિષ્પત્તિ">Learning Outcomes</h2></section>
-  <section id="workplan"><h2 data-en="Work Plan" data-gu="કાર્ય યોજના">Work Plan</h2></section>
-  <section id="calendar"><h2 data-en="Calendar" data-gu="સમયપત્રક">Calendar</h2></section>
-  <section id="materials"><h2 data-en="Study Materials" data-gu="અભ્યાસ સામગ્રી">Study Materials</h2></section>
-  <section id="gujarati" lang="gu"><h2>ગુજરાતી વિભાગ</h2><p>અહીં ગુજરાતી અભ્યાસ સામગ્રી ઉમેરો.</p></section>
-  <section id="assessment"><h2 data-en="Assessment" data-gu="મૂલ્યાંકન">Assessment</h2></section>
-  <section id="contact"><h2 data-en="Contact" data-gu="સંપર્ક">Contact</h2></section>
-</main>
-
+<header><div class="bar"><strong id="brand"></strong><button id="lang" type="button"></button></div><nav id="nav"></nav></header>
+<main id="main"></main>
+<footer id="foot"></footer>
 <script>
-(function () {
-  var btn = document.getElementById('languageToggle');
-  var nav = document.getElementById('mainNav');
-
-  function setLanguage(lang) {
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-en][data-gu]').forEach(function (el) {
-      el.textContent = el.getAttribute('data-' + lang);
-    });
-    var gu = lang === 'gu';
-    /* The button names the language you will switch to */
-    btn.textContent = gu ? 'English' : 'ગુજરાતી';
-    btn.lang = gu ? 'en' : 'gu';
-    btn.setAttribute('aria-label', gu ? 'View in English' : 'ગુજરાતીમાં જુઓ');
-    nav.setAttribute('aria-label', gu ? 'મુખ્ય મેનૂ' : 'Main navigation');
-    try { localStorage.setItem('siteLang', lang); } catch (e) {}
-  }
-
-  btn.addEventListener('click', function () {
-    setLanguage(document.documentElement.lang === 'gu' ? 'en' : 'gu');
-  });
-
-  var saved = 'en';
-  try { saved = localStorage.getItem('siteLang') || 'en'; } catch (e) {}
-  setLanguage(saved === 'gu' ? 'gu' : 'en');
-})();
+let L=0;
+const t=(en,gu)=>L?gu:en;
+const h=(id,title,body)=>`<section id="${id}"><h2>${title}</h2>${body}</section>`;
+const table=(head,rows)=>`<div class="wrap"><table><tr>${head.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const cards=a=>`<div class="grid">${a.map(c=>`<article class="card">${c}</article>`).join('')}</div>`;
+// [English, Gujarati]
+const units=[
+['Tax compliance','કર પાલન','N8108','Prepare tax documents and records on time.','કરના દસ્તાવેજો અને નોંધો સમયસર તૈયાર કરવા.'],
+['Payroll','પગાર પત્રક','N8109','Calculate salaries and keep payroll records.','પગારની ગણતરી કરવી અને તેની નોંધ રાખવી.'],
+['Receipts and payments','આવક અને ચુકવણી','N8110','Prepare and check vouchers.','વાઉચર તૈયાર કરવા અને ચકાસવા.'],
+['Credit purchases and sales','ઉધાર ખરીદી અને વેચાણ','N8111','Record journals and ledgers.','આમનોંધ અને ખાતાવહીમાં નોંધ કરવી.'],
+['Financial statements','નાણાકીય પત્રકો','N8112','Prepare and interpret statements.','પત્રકો તૈયાર કરવા અને સમજવા.'],
+['Employability skills','રોજગાર કૌશલ્યો','N0102','Communication, teamwork and conduct.','સંવાદ, ટીમવર્ક અને વ્યાવસાયિક વર્તન.']];
+const cos=[
+['Prepare receipt and payment vouchers and keep accurate records.','આવક અને ચુકવણી વાઉચર તૈયાર કરવા તથા ચોક્કસ નોંધ રાખવી.',3,'PO3 (2), PO4 (2), PO5 (1), PO6 (1)'],
+['Record credit purchases and sales using proper documents.','યોગ્ય દસ્તાવેજો વડે ઉધાર ખરીદી-વેચાણની નોંધ કરવી.',3,'PO3 (3), PO4 (3), PO7 (1)'],
+['Prepare financial statements and interpret key information.','નાણાકીય પત્રકો તૈયાર કરી મુખ્ય માહિતીનું અર્થઘટન કરવું.',4,'PO1 (1), PO4 (1), PO5 (3)'],
+['Reconcile records, find discrepancies and support corrections.','હિસાબો મેળવવા, તફાવત શોધવા અને સુધારામાં મદદ કરવી.',4,'PO3 (2), PO5 (2), PO7 (1)'],
+['Communicate accounting information and work in a team.','હિસાબી માહિતી સ્પષ્ટ રજૂ કરવી અને ટીમમાં કામ કરવું.',3,'PO5 (3), PO6 (2), PO8 (1)'],
+['Apply tax and payroll procedures with integrity.','પ્રામાણિકતાથી કર અને પગારની પ્રક્રિયાઓ લાગુ કરવી.',3,'PO3 (1), PO5 (1), PO6 (2), PO7 (3), PO8 (1)']];
+const pos=[
+['Tax compliance and documentation','કર પાલન અને દસ્તાવેજીકરણ'],['Salary and payroll processing','પગાર અને પગાર પત્રકની કામગીરી'],['Receipts, payments, reconciliation and cash records','આવક, ચુકવણી, મેળવણી અને રોકડ નોંધ'],['Purchases, sales and journal entries','ખરીદી, વેચાણ અને આમનોંધ'],['Financial statements','નાણાકીય પત્રકો'],['Workplace communication','કાર્યસ્થળે સંવાદ'],['Integrity and ethics','પ્રામાણિકતા અને નીતિમત્તા'],['Teamwork','ટીમવર્ક']];
+function render(){
+document.documentElement.lang=t('en','gu');
+brand.textContent=t('Shah N H Commerce College, Valsad','શાહ એન. એચ. કોમર્સ કૉલેજ, વલસાડ');
+lang.textContent=t('ગુજરાતી','English');
+nav.innerHTML=[['home','Home','મુખપૃષ્ઠ'],['outcomes','Outcomes','અધ્યયન નિષ્પત્તિ'],['workplan','Work Plan','કાર્ય યોજના'],['calendar','Calendar','સમયપત્રક'],['materials','Materials','અભ્યાસ સામગ્રી'],['gujarati','Gujarati Corner','ગુજરાતી વિભાગ'],['assessment','Assessment','મૂલ્યાંકન'],['contact','Contact','સંપર્ક']].map(n=>`<a href="#${n[0]}">${t(n[1],n[2])}</a>`).join('');
+const co=t('CO','CO'), weeks=['1–2','3–4','5–6','7–8','9–10','11–12'], hours=[18,18,18,18,24,60], map=['CO6','CO6','CO1, CO4','CO2, CO4','CO3, CO5','CO5, CO6'];
+main.innerHTML=
+`<section id="home" class="hero"><h1>${t('Accounts Assistant','એકાઉન્ટ્સ આસિસ્ટન્ટ')}</h1><p>${t('Learn accounting by doing: tax, payroll, vouchers, transactions and financial statements.','પ્રત્યક્ષ કામ દ્વારા હિસાબી કામગીરી શીખો: કર, પગાર, વાઉચર, વ્યવહારો અને નાણાકીય પત્રકો.')}</p><p>${t('B.Voc Semester VI | Course code: BSC/8103 | 100 learners','બી.વોક સેમેસ્ટર VI | કોર્સ કોડ: BSC/8103 | 100 વિદ્યાર્થીઓ')}</p></section>`
++cards([`<h3>Heli Jigar Pathak</h3>${t('Computer Center Head and course faculty','કમ્પ્યુટર સેન્ટર હેડ અને કોર્સ અધ્યાપક')}`,`<h3>${t('Welcome to Semester VI','સેમેસ્ટર VI માં આપનું સ્વાગત છે')}</h3>${t('Bring your practical record and keep notes for every hands-on session.','પ્રાયોગિક નોંધપોથી સાથે લાવો અને દરેક પ્રાયોગિક સત્રની નોંધ રાખો.')}`])
++h('outcomes',t('Course Outcomes and PO Mapping','કોર્સ નિષ્પત્તિ અને PO મેપિંગ'),
+table([co,t('Outcome','નિષ્પત્તિ'),t('Bloom level','બ્લૂમ સ્તર'),t('PO mapping','PO મેપિંગ')],cos.map((c,i)=>['CO'+(i+1),t(c[0],c[1]),c[2]==3?t('Apply (L3)','ઉપયોજન (L3)'):t('Analyse (L4)','વિશ્લેષણ (L4)'),c[3]]))
++table(['PO',t('Programme outcome','પ્રોગ્રામ નિષ્પત્તિ')],pos.map((p,i)=>['PO'+(i+1),t(...p)]))
++`<small>${t('Strength: 3 strong, 2 moderate, 1 low. Proposed wording; confirm with the approved syllabus.','પ્રમાણ: 3 વધુ, 2 મધ્યમ, 1 ઓછું. આ સૂચિત લખાણ છે; માન્ય અભ્યાસક્રમ સાથે ખાતરી કરો.')}</small>`)
++h('workplan',t('Work Plan','કાર્ય યોજના'),table([t('Week','અઠવાડિયું'),t('Unit','એકમ'),t('Hours','કલાક'),co,t('Activity','પ્રવૃત્તિ')],units.map((u,i)=>[weeks[i],`${u[2]} · ${t(u[0],u[1])}`,hours[i],map[i],t(u[3],u[4])]))+`<small>${t('Total 156 proposed hours; only the 60 employability hours come from the syllabus.','કુલ 156 સૂચિત કલાક; માત્ર રોજગાર કૌશલ્યના 60 કલાક અભ્યાસક્રમ મુજબ છે.')}</small>`)
++h('calendar',t('Calendar and Key Dates','સમયપત્રક અને મહત્વની તારીખો'),table([t('Date','તારીખ'),t('Milestone','કાર્યક્રમ'),t('Status','સ્થિતિ')],[
+[t('5 Jan 2027','5 જાન્યુઆરી 2027'),t('Course begins','કોર્સનો પ્રારંભ'),t('Planned','આયોજિત')],
+[t('31 Mar 2027','31 માર્ચ 2027'),t('Internal assessment checkpoint','આંતરિક મૂલ્યાંકન'),t('To be confirmed','ખાતરી બાકી')],
+[t('31 May 2027','31 મે 2027'),t('Course completion','કોર્સની પૂર્ણાહુતિ'),t('To be confirmed','ખાતરી બાકી')]]))
++h('materials',t('Learning Materials','અભ્યાસ સામગ્રી'),cards(units.map(u=>`<h3>${t(u[0],u[1])}</h3><p>${t(u[3],u[4])}</p>${[t('Notes','નોંધ'),t('Slides','સ્લાઇડ'),t('Video','વિડિયો'),t('Quiz','ક્વિઝ')].map(x=>`<a href="#">${x}</a>`).join(' | ')}`)))
++h('gujarati','ગુજરાતી વિભાગ · સરળ ભાષામાં સમજીએ',`<div lang="gu">${cards(units.map(u=>`<h3>${u[1]}</h3><p>${u[4]}</p>`))}</div>`)
++h('assessment',t('Assessment (proposed)','મૂલ્યાંકન (સૂચિત)'),cards([['40%','Practical tasks','પ્રાયોગિક કાર્ય'],['20%','Written test','લેખિત કસોટી'],['15%','Assignments','સ્વાધ્યાય'],['15%','Project / case work','પ્રોજેક્ટ / કેસ કાર્ય'],['10%','Employability skills','રોજગાર કૌશલ્યો']].map(a=>`<h3>${a[0]}</h3>${t(a[1],a[2])}`))
++`<h3>${t('Practical rubric','પ્રાયોગિક મૂલ્યાંકનના માપદંડ')}</h3>`+cards([t('Accuracy and completeness: correct entries, calculations and records.','ચોકસાઈ અને પૂર્ણતા: સાચી નોંધ, ગણતરી અને રેકોર્ડ.'),t('Process: correct workflow and verified balances.','પ્રક્રિયા: યોગ્ય કાર્યક્રમ અને ચકાસેલી બાકી.'),t('Professional skills: communication, teamwork, integrity and punctuality.','વ્યાવસાયિક કૌશલ્ય: સંવાદ, ટીમવર્ક, પ્રામાણિકતા અને સમયપાલન.')]))
++h('contact',t('Contact and Support','સંપર્ક અને સહાય'),cards([`<h3>Heli Jigar Pathak</h3>${t('Available 10:45 am to 4:45 pm','ઉપલબ્ધ સમય: સવારે 10:45 થી સાંજે 4:45')}<br><a href="mailto:shahnhcc@gmail.com">shahnhcc@gmail.com</a>`,`<h3>LMS</h3><a href="#">${t('Open LMS','LMS ખોલો')}</a>`]));
+foot.textContent=t('© 2026 Heli Jigar Pathak | Built with AI assistance (Claude) | Last updated 28 December 2026','© 2026 Heli Jigar Pathak | AI (Claude) ની મદદથી તૈયાર | છેલ્લો સુધારો: 28 ડિસેમ્બર 2026');
+}
+lang.onclick=()=>{L=1-L;render()};
+render();
 </script>
 </body>
 </html>
-<main id="main">
-  <section id="home" class="hero" aria-labelledby="course-title">
-    <div class="eyebrow">Shah N H Commerce College · Valsad</div>
-    <h1 id="course-title">Accounts Assistant</h1>
-    <p class="tagline">Learn accounting by doing — build practical skills in tax compliance, payroll, vouchers, business transactions and financial statements.</p>
-    <div class="hero-meta">
-      <span class="pill">B.Voc · Semester VI</span>
-      <span class="pill">Course code: BSC/8103</span>
-      <span class="pill">100 learners</span>
-      <span class="pill">Gujarati-speaking cohort</span>
-    </div>
-    <div class="stat-row">
-      <div class="stat"><b>6</b><span>Course Outcomes (COs)</span></div>
-      <div class="stat"><b>8</b><span>Programme Outcomes (POs)</span></div>
-      <div class="stat"><b>2027</b><span>Course cycle</span></div>
-    </div>
-  </section>
 
-  <section aria-label="Faculty and announcement">
-    <div class="grid">
-      <article class="card faculty">
-        <div class="avatar" aria-hidden="true">HP</div>
-        <div>
-          <h3>Heli Jigar Pathak</h3>
-          <p class="muted" style="margin:.1rem 0">Computer Center Head</p>
-          <p class="small-note" style="margin:0">Course faculty · Accounts Assistant</p>
-        </div>
-      </article>
-      <aside class="card announcement">
-        <div class="eyebrow" style="color:#806019">Course announcement</div>
-        <h3>Welcome to Semester VI</h3>
-        <p>Use this page as your course hub for the work plan, learning materials, assessment information and important dates. Check the page regularly for updated links and instructions.</p>
-        <p class="small-note"><strong>For learners:</strong> Bring your practical record and maintain your own notes for every hands-on session.</p>
-      </aside>
-    </div>
-  </section>
-
-  <section id="outcomes">
-    <div class="section-head"><h2>Course Outcomes & PO Mapping</h2><p>On successful completion, learners should be able to demonstrate the following measurable outcomes.</p></div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th scope="col">CO</th><th scope="col">Course outcome statement</th><th scope="col">Bloom level</th><th scope="col">PO / PSO mapping</th></tr></thead>
-        <tbody>
-          <tr><td><strong>CO1</strong></td><td>Prepare and organise receipt and payment vouchers, and maintain supporting transaction records accurately.</td><td>Apply (L3)</td><td>PO3 (2), PO4 (2), PO5 (1), PO6 (1)</td></tr>
-          <tr><td><strong>CO2</strong></td><td>Record credit purchases and sales using appropriate accounting documents and journal processes.</td><td>Apply (L3)</td><td>PO3 (3), PO4 (3), PO7 (1)</td></tr>
-          <tr><td><strong>CO3</strong></td><td>Prepare financial statements from verified accounting data and interpret key financial information.</td><td>Analyse (L4)</td><td>PO1 (1), PO4 (1), PO5 (3)</td></tr>
-          <tr><td><strong>CO4</strong></td><td>Reconcile accounting records and cash-related information, identify discrepancies and support corrections.</td><td>Analyse (L4)</td><td>PO3 (2), PO5 (2), PO7 (1)</td></tr>
-          <tr><td><strong>CO5</strong></td><td>Communicate accounting information clearly and work collaboratively to complete assigned accounting tasks.</td><td>Apply (L3)</td><td>PO5 (3), PO6 (2), PO8 (1)</td></tr>
-          <tr><td><strong>CO6</strong></td><td>Apply tax-compliance and payroll procedures responsibly while demonstrating integrity, communication and teamwork.</td><td>Apply (L3)</td><td>PO3 (1), PO5 (1), PO6 (2), PO7 (3), PO8 (1)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="legend">Mapping strength: 3 = strong, 2 = moderate, 1 = low, – = no direct mapping. PSO mapping is not separately supplied; PO mapping is shown using the provided matrix. CO statements and Bloom levels are proposed operational wording—confirm against the approved syllabus.</p>
-    <div class="table-wrap" style="margin-top:1rem">
-      <table>
-        <thead><tr><th scope="col">PO</th><th scope="col">Programme outcome (syllabus training outcome)</th></tr></thead>
-        <tbody>
-          <tr><td>PO1</td><td>Perform tax-related compliance and documentation.</td></tr>
-          <tr><td>PO2</td><td>Prepare and process salary / payroll functions.</td></tr>
-          <tr><td>PO3</td><td>Handle receipts, payments, reconciliation and cash-related records.</td></tr>
-          <tr><td>PO4</td><td>Record purchases, sales and journal transactions.</td></tr>
-          <tr><td>PO5</td><td>Prepare and understand financial statements.</td></tr>
-          <tr><td>PO6</td><td>Communicate effectively in the workplace.</td></tr>
-          <tr><td>PO7</td><td>Demonstrate integrity and professional ethics.</td></tr>
-          <tr><td>PO8</td><td>Work effectively as a team member.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="workplan">
-    <div class="section-head"><h2>Work Plan</h2><p>Indicative 12-week sequence. Adjust week numbers and hours to the approved timetable and actual contact hours.</p></div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Week</th><th>Unit / topic</th><th>Hours*</th><th>CO</th><th>Teaching–learning method</th><th>Learning activity</th></tr></thead>
-        <tbody>
-          <tr><td>1–2</td><td>BSC/N8108 · Tax compliance documents</td><td>18</td><td>CO6</td><td>Demonstration, guided practice, case discussion</td><td>Identify documents; prepare a sample compliance file.</td></tr>
-          <tr><td>3–4</td><td>BSC/N8109 · Payroll functions</td><td>18</td><td>CO6</td><td>Worked examples, spreadsheet / software lab</td><td>Prepare a sample payroll sheet and salary records.</td></tr>
-          <tr><td>5–6</td><td>BSC/N8110 · Receipt and payment vouchers</td><td>18</td><td>CO1, CO4</td><td>Voucher demonstration, peer learning</td><td>Prepare, check and classify voucher transactions.</td></tr>
-          <tr><td>7–8</td><td>BSC/N8111 · Credit purchases and sales</td><td>18</td><td>CO2, CO4</td><td>Transaction simulation, problem-based learning</td><td>Record purchase / sales transactions and reconcile balances.</td></tr>
-          <tr><td>9–10</td><td>BSC/N8112 · Financial statements</td><td>24</td><td>CO3, CO5</td><td>Practice set, collaborative analysis</td><td>Prepare statements and explain selected figures.</td></tr>
-          <tr><td>11–12</td><td>DGT/VSQ/N0102 · Employability Skills</td><td>60</td><td>CO5, CO6</td><td>Role play, group work, reflection, presentations</td><td>Workplace communication, teamwork and professional conduct tasks.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="legend">*Indicative hours are a planning proposal (total 156 hours), not a confirmed official hour allocation. The supplied syllabus specifies 60 hours for Employability Skills only. Replace the other hours and total with the approved timetable.</p>
-  </section>
-
-  <section id="calendar">
-    <div class="section-head"><h2>Calendar & Key Dates</h2><p>Keep this section updated when the college / university issues confirmed assessment schedules.</p></div>
-    <div class="date-banner" role="note">
-      <div class="date-icon" aria-hidden="true">📌</div>
-      <div><strong>Next listed milestone: 5 January 2027</strong><br><span class="small-note">Course commencement / first teaching day — confirm the exact activity and time with the department.</span></div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Date</th><th>Milestone / assessment</th><th>Expected learner action</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr><td>5 Jan 2027</td><td>Course commencement</td><td>Review course homepage, outcomes and work plan.</td><td>Planned</td></tr>
-          <tr><td>31 Mar 2027</td><td>Progress review / internal assessment checkpoint</td><td>Submit practical record and complete scheduled assessment.</td><td>Proposed — confirm</td></tr>
-          <tr><td>31 May 2027</td><td>Course completion / final review</td><td>Complete pending practical work and final assessment requirements.</td><td>Proposed — confirm</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small-note">The activity labels above are suggested placeholders because only the three dates were provided. Replace them with official event names, timings and submission deadlines.</p>
-  </section>
-
-  <section id="materials">
-    <div class="section-head"><h2>Learning Materials</h2><p>Replace each # with the relevant Google Drive, YouTube, LMS or quiz URL. Keep resources accessible to all enrolled learners.</p></div>
-    <div class="materials">
-      <article class="card material-card"><h3>Unit 1 · Tax compliance</h3><p>BSC/N8108 — tax-related documents, records and compliance workflow.</p><div class="resource-links"><a href="#" aria-label="Unit 1 notes"><!-- ADD LINK -->Notes</a><a href="#" aria-label="Unit 1 slides"><!-- ADD LINK -->Slides</a><a href="#" aria-label="Unit 1 video"><!-- ADD LINK -->Video</a><a href="#" aria-label="Unit 1 quiz"><!-- ADD LINK -->Quiz</a></div></article>
-      <article class="card material-card"><h3>Unit 2 · Payroll</h3><p>BSC/N8109 — salary structure, payroll calculations and records.</p><div class="resource-links"><a href="#"><!-- ADD LINK -->Notes</a><a href="#"><!-- ADD LINK -->Slides</a><a href="#"><!-- ADD LINK -->Video</a><a href="#"><!-- ADD LINK -->Quiz</a></div></article>
-      <article class="card material-card"><h3>Unit 3 · Receipt & payment</h3><p>BSC/N8110 — voucher preparation, checking and documentation.</p><div class="resource-links"><a href="#"><!-- ADD LINK -->Notes</a><a href="#"><!-- ADD LINK -->Slides</a><a href="#"><!-- ADD LINK -->Video</a><a href="#"><!-- ADD LINK -->Quiz</a></div></article>
-      <article class="card material-card"><h3>Unit 4 · Credit purchases & sales</h3><p>BSC/N8111 — purchase and sales transactions, journals and ledgers.</p><div class="resource-links"><a href="#"><!-- ADD LINK -->Notes</a><a href="#"><!-- ADD LINK -->Slides</a><a href="#"><!-- ADD LINK -->Video</a><a href="#"><!-- ADD LINK -->Quiz</a></div></article>
-      <article class="card material-card"><h3>Unit 5 · Financial statements</h3><p>BSC/N8112 — preparation and interpretation of financial statements.</p><div class="resource-links"><a href="#"><!-- ADD LINK -->Notes</a><a href="#"><!-- ADD LINK -->Slides</a><a href="#"><!-- ADD LINK -->Video</a><a href="#"><!-- ADD LINK -->Quiz</a></div></article>
-      <article class="card material-card"><h3>Unit 6 · Employability Skills</h3><p>DGT/VSQ/N0102 — communication, teamwork and workplace readiness.</p><div class="resource-links"><a href="#"><!-- ADD LINK -->Notes</a><a href="#"><!-- ADD LINK -->Slides</a><a href="#"><!-- ADD LINK -->Video</a><a href="#"><!-- ADD LINK -->Quiz</a></div></article>
-    </div>
-  </section>
-
-  <section id="gujarati">
-    <div class="section-head"><h2>Gujarati Corner · સરળ ભાષામાં સમજીએ</h2><p class="gujarati">વિદ્યાર્થીઓ માટે મુખ્ય મુદ્દાઓ સરળ ગુજરાતીમાં. જરૂરી technical terms English માં જ રાખવામાં આવ્યા છે.</p></div>
-    <div class="plan-grid">
-      <article class="card guj-card gujarati"><h3>Unit 1 · Tax Compliance</h3><p>Tax સંબંધિત નિયમો મુજબ જરૂરી documents તૈયાર કરવા, સાચી માહિતી નોંધવી અને સમયમર્યાદાનું પાલન કરવું. દરેક entry માટે supporting proof સાચવી રાખવો.</p></article>
-      <article class="card guj-card gujarati"><h3>Unit 2 · Payroll</h3><p>કર્મચારીના પગારની ગણતરી કરવી, Salary Sheet બનાવવી અને કપાત / ભથ્થાંની યોગ્ય નોંધ રાખવી. Payroll માં accuracy અને confidentiality મહત્વપૂર્ણ છે.</p></article>
-      <article class="card guj-card gujarati"><h3>Unit 3 · Receipt & Payment Voucher</h3><p>પૈસા મળ્યા હોય ત્યારે Receipt Voucher અને પૈસા ચૂકવ્યા હોય ત્યારે Payment Voucher બનાવવો. તારીખ, રકમ, account અને પુરાવા ચકાસવા.</p></article>
-      <article class="card guj-card gujarati"><h3>Unit 4 · Credit Purchase & Sales</h3><p>ઉધાર ખરીદી અને વેચાણની transactions યોગ્ય રીતે નોંધવી. Invoice, party account, ledger અને outstanding balance વચ્ચે મેળ બેસાડવો.</p></article>
-      <article class="card guj-card gujarati"><h3>Unit 5 · Financial Statements</h3><p>Accounting records ના આધારે Trading / Profit and Loss Account અને Balance Sheet તૈયાર કરવી. આ reports દ્વારા business ની આવક, ખર્ચ અને નાણાકીય સ્થિતિ સમજાય છે.</p></article>
-      <article class="card guj-card gujarati"><h3>Unit 6 · Employability Skills</h3><p>કાર્યસ્થળે સ્પષ્ટ Communication, Teamwork, સમયપાલન અને Professional Behaviour જરૂરી છે. ઈમાનદારીથી કામ કરવું અને જવાબદારી સ્વીકારવી એ પણ મહત્વપૂર્ણ skill છે.</p></article>
-    </div>
-  </section>
-
-  <section id="assessment">
-    <div class="section-head"><h2>Assessment & Evaluation</h2><p>Proposed assessment framework — finalise the components and weightage according to the approved university / NSQF scheme.</p></div>
-    <div class="weight-grid">
-      <article class="card weight"><b>40%</b><span>Practical tasks</span><div class="bar"><span style="width:40%"></span></div></article>
-      <article class="card weight"><b>20%</b><span>Written test</span><div class="bar"><span style="width:20%"></span></div></article>
-      <article class="card weight"><b>15%</b><span>Assignments</span><div class="bar"><span style="width:15%"></span></div></article>
-      <article class="card weight"><b>15%</b><span>Project / case work</span><div class="bar"><span style="width:15%"></span></div></article>
-      <article class="card weight"><b>10%</b><span>Employability skills</span><div class="bar"><span style="width:10%"></span></div></article>
-    </div>
-    <p class="legend">Total proposed weightage: 100%. Do not publish these percentages as official until approved.</p>
-    <h3 style="margin-top:1.2rem">Practical assessment rubric</h3>
-    <div class="rubric">
-      <article class="card"><h3>Accuracy & completeness</h3><p>Correct entries, calculations, documents and supporting records.</p><p class="small-note"><strong>Evidence:</strong> completed practical file / software output.</p></article>
-      <article class="card"><h3>Process & application</h3><p>Follows the correct workflow, selects suitable vouchers and verifies balances.</p><p class="small-note"><strong>Evidence:</strong> observed task / case exercise.</p></article>
-      <article class="card"><h3>Professional skills</h3><p>Clear communication, teamwork, integrity, punctuality and responsible handling of information.</p><p class="small-note"><strong>Evidence:</strong> role play / group activity / faculty observation.</p></article>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="section-head"><h2>Contact & Support</h2><p>For course-related queries, contact the faculty during the stated consultation hours.</p></div>
-    <div class="contact-grid">
-      <article class="card">
-        <h3>Faculty contact</h3>
-        <p class="contact-line"><strong>Faculty:</strong> Heli Jigar Pathak</p>
-        <p class="contact-line"><strong>Role:</strong> Computer Center Head</p>
-        <p class="contact-line"><strong>Availability:</strong> 10:45 am to 4:45 pm</p>
-        <p class="contact-line"><strong>Email:</strong> <a href="mailto:shahnhcc@gmail.com">shahnhcc@gmail.com</a></p>
-      </article>
-      <article class="card">
-        <h3>Learning Management System</h3>
-        <p>Access course announcements, submissions and online learning resources through the LMS.</p>
-        <a class="btn" href="#"><!-- ADD LINK -->Open LMS</a>
-        <p class="small-note">Replace the button link with the official LMS course URL.</p>
-      </article>
-    </div>
-  </section>
-</main>
-
-<footer>
-  © <span id="year">2026</span> Heli Jigar Pathak | Built with AI assistance (Claude) | Last updated 28 December 2026
-</footer>
-<script>
-  // English / Tamil interface-label toggle. Gujarati learning summaries remain in Gujarati.
-  const languageButton = document.getElementById('languageToggle');
-  let currentLanguage = 'en';
-  languageButton.addEventListener('click', () => {
-    currentLanguage = currentLanguage === 'en' ? 'ta' : 'en';
-    document.documentElement.lang = currentLanguage;
-    document.querySelectorAll('[data-en][data-ta]').forEach((element) => {
-      element.textContent = element.dataset[currentLanguage];
-    });
-    languageButton.textContent = currentLanguage === 'en' ? 'ગુજરાતી' : 'English';
-    languageButton.setAttribute('aria-pressed', String(currentLanguage === 'ta'));
-    languageButton.setAttribute('aria-label', currentLanguage === 'en' ? 'Switch to Gujatati' : 'Switch to English');
-  });
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-</body>
 </html>
